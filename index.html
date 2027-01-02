@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akım FX</title>
+<meta name="claude:search" content="Akım FX: telefon kamerasıyla çalışan el takipli büyü efektleri uygulaması. On kutudan birini seçersin, kamera parmaklarını takip eder ve mavi, kırmızı, mor büyü, girdap küre, şimşek, ateş, buz, ışın, kara delik, neon ya da kalp efekti çizer. Sarı zeminde canlı önizlemeli kutular, tam ekran kamera ve video kaydı var. TikTok efektleri, AR hand tracking filter.">
+<meta name="theme-color" content="#ffc60a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1>Akım FX</h1>
+    <p>Bir kutu seç, elini kameraya göster, büyüyü savur.</p>
+  </header>
+  <div id="grid"></div>
+  <footer>
+    <p>Kamera görüntüsü telefonundan çıkmaz, el takibi cihazın içinde çalışır.</p>
+  </footer>
+</main>
+
+<section id="stage" hidden aria-label="Kamera">
+  <canvas id="view"></canvas>
+  <video id="cam" playsinline muted></video>
+  <div class="top">
+    <button id="close" aria-label="Kutulara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="title"></h2>
+    <button id="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+    <button id="flip" aria-label="Ön ya da arka kamera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0113.700-4.700L20 8.500M20 4v4.500h-4.500M20 13a8 8 0 01-13.700 4.700L4 15.500M4 20v-4.500h4.500"/></svg></button>
+  </div>
+  <div id="status" role="status"></div>
+  <ol id="steps"></ol>
+  <div class="bottom">
+    <div id="strip"></div>
+    <div class="row">
+      <button id="help">Nasıl yapılır</button>
+      <button id="rec" aria-label="Video kaydet"><i></i></button>
+      <span id="clock">Kayıt</span>
+    </div>
+  </div>
+</section>
+
+<dialog id="result">
+  <h2>Videon hazır</h2>
+  <video id="play" controls playsinline loop></video>
+  <p id="savemsg"></p>
+  <div class="row"><button id="save">Kaydet</button><button id="share">Paylaş</button><button id="drop">Sil</button></div>
+</dialog>
+
+<script src="js/engine.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
